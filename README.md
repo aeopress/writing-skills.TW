@@ -128,7 +128,7 @@ humanize 這段                  ← 自然語言
 處理**英文** AI 生成文字的姊妹技能。基底 [blader/humanizer](https://github.com/blader/humanizer)（Siqi Chen，MIT）v2.9.1，**自 v3.0.0 起獨立演進**：上游三個缺口（faux-insight setups／colon reveals／self-answered questions，§34–36）已補，並自 humanizer-tw 回流結尾金句「刪除不改寫」紀律與 annotate mode（列 pattern 證據、不斷言作者身分）。上游此後以定期 diff＋逐條 cherry-pick 方式吸收，不整包合併。
 
 - **37 條 pattern**：Wikipedia「Signs of AI writing」基底 33 條＋獨立擴充 4 條——inflated symbolism、promotional language、rule of three、em dash overuse、faux-insight setups、colon reveals、self-answered questions…
-- **英文 gold 評測**：本地新 pattern 依 repo 紀律（規則＋guard＋gold 同次落地）以英文語料實測——v3.0.0 首輪 Fable 5 smoke：recall 100%、誤殺 0；v3.1.0 補 §9 appositive、§13 clipping guard、§37 contraction 各一正例一陷阱，共 13 筆，Fable 5 跑 recall 100%、誤殺 0，v3.0.0 四類無退步；v3.2.0 補資訊保留規則（條件、範圍、數字、確定程度照留，拆句補 because／but／if／so），v3.3.0 再補更正否定、比重與句子功能、慣用語、拆句限制四條護欄，gold 擴至 22 筆；v3.4.0 補格式保留：問答、清單、表格、標題照原樣保留，除非格式本身就是 AI 痕跡。以英文改寫指令、修正後的評測腳本、sonnet n3 重測：v3.1.1 recall 98.0%／誤殺 1.8%，v3.2.0 98.0%／5.3%，v3.3.0 96.1%／3.5%，v3.4.0 98.0%／1.8%（資訊保留類四題陷阱改用「意思保留就算過」的語意判準後）（先前公布的 3.8% 因評測指令是中文、部分英文改寫被翻成中文而失真，已更正）
+- **英文 gold 評測**：本地新 pattern 依 repo 紀律（規則＋guard＋gold 同次落地）以英文語料實測——v3.0.0 首輪 Fable 5 smoke：recall 100%、誤殺 0；v3.1.0 補 §9 appositive、§13 clipping guard、§37 contraction 各一正例一陷阱，共 13 筆，Fable 5 跑 recall 100%、誤殺 0，v3.0.0 四類無退步；v3.2.0 補資訊保留規則（條件、範圍、數字、確定程度照留，拆句補 because／but／if／so），v3.3.0 再補更正否定、比重與句子功能、慣用語、拆句限制四條護欄，gold 擴至 22 筆；v3.4.0 補格式保留：問答、清單、表格、標題照原樣保留，除非格式本身就是 AI 痕跡。以英文改寫指令、修正後的評測腳本、sonnet n3 重測：v3.1.1 recall 98.0%／誤殺 1.8%，v3.2.0 98.0%／5.3%，v3.3.0 96.1%／3.5%，v3.4.0 98.0%／1.8%（資訊保留類四題陷阱改用「意思保留就算過」的語意判準後；先前公布的 3.8% 因評測指令是中文、部分英文改寫被翻成中文而失真，已更正）。2026-10-08 起把 8 題與 skill 範例同句的 gold 換成新句子，v3.4.0 在新題目上為 recall 90.2%／誤殺 1.8%，舊題目讓英文 recall 高估約 8 個百分點
 - **Voice calibration**：提供英文寫作樣本即對齊你的句長、用詞、標點習慣
 - **Detection guidance**：what NOT to flag + 看 cluster 不看單點 + 該保留的人類書寫徵兆
 
@@ -319,7 +319,7 @@ README、API 文件、CLI 說明——只順氣口，不動結構。
 >
 > **2026-07 Fable 5 重驗：** 上表為 Opus transform 條件。換用 Claude Fable 5、gold 擴充至 134 筆（新增「新世代 tell」類別：短句連發戲劇腔／金句公式／假坦率開場／臆測填空）單輪重跑：recall **95%**、誤殺率 **6%**、新類別 recall 100%——低誤殺招牌在新一代模型上成立。為什麼不學競品的「品質評分 rubric」，見 [`docs/design-no-scoring-rubric.md`](docs/design-no-scoring-rubric.md)。
 >
-> **2026-10 資訊保留改版：** 兩輪改版（humanizer-tw v1.4.0、v1.5.0）新增「資訊保留」gold 類別（15 筆：條件、範圍、確定程度、因果連接詞、更正否定、比重與句子功能、慣用語、目的句），gold 共 156 筆。sonnet transform、sonnet judge、n3，以 2026-10-08 修正後的評測腳本統一重算 v1.3.1 → v1.4.0 → v1.5.0：recall 91.5% → 90.4% → 92.2%、誤殺率 14.5% → 14.5% → 15.0%，三版落在同一雜訊範圍；新規則專門處理的資訊保留陷阱，誤殺從 12/48 降到 8–9/48。這組是 sonnet 條件，數字不能跟上表的 Opus／Fable 直接比。過程見[評估報告補記](docs/humanizer-tw-eval-2026-06.md)。
+> **2026-10 資訊保留改版：** 兩輪改版（humanizer-tw v1.4.0、v1.5.0）新增「資訊保留」gold 類別（15 筆：條件、範圍、確定程度、因果連接詞、更正否定、比重與句子功能、慣用語、目的句），gold 共 156 筆。sonnet transform、sonnet judge、n3，以 2026-10-08 修正後的評測腳本統一重算 v1.3.1 → v1.4.0 → v1.5.0：recall 91.5% → 90.4% → 92.2%、誤殺率 14.5% → 14.5% → 15.0%，三版落在同一雜訊範圍；新規則專門處理的資訊保留陷阱，誤殺從 12/48 降到 8–9/48。2026-10-08 起把 32 題與 skill 範例同句的 gold 換成新句子，v1.5.1 在新題目上為 recall 91.7%／誤殺 9.2%，與舊題目（92.3%／9.2%）差距在雜訊內。這組是 sonnet 條件，數字不能跟上表的 Opus／Fable 直接比。過程見[評估報告補記](docs/humanizer-tw-eval-2026-06.md)。
 >
 > **觸發分流實測（2026-07）：** 六支 skill 同場的路由測試（25 題、sonnet、n3）：容忍集內 **100%**、設計正解 96%、coding 語境（`rewrite this function` 之類）**零誤觸**——「潤稿」歸 good-writing-tw、「去 AI 味」歸 humanizer-tw，姊妹 skill 不互搶。
 
