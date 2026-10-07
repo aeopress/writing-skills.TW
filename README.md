@@ -106,6 +106,7 @@ flowchart TD
 - **個人風格校準（opt-in）**：提供自己的舊文當樣本，改寫時對齊你的句長、用詞、標點習慣——成品像你寫的，不是通用 AI 腔
 - **標註模式**：只想知道「哪裡像 AI」時，輸出問題清單（問題族／觸發點／建議動作／是否建議改寫）不改稿
 - **看 cluster 不看單點**：偵測指南防誤殺——單一破折號或正式詞不算 AI，要徵兆叢集才動手；密度閾值（短段 2+／長段 3+）避免過度矯正
+- **資訊保留（v1.4.0）**：刪套話時，事實宣稱裡的條件、範圍、數字與確定程度（「只在…時」「超過三成」「可能」「實測」）不刪、不改強弱，也不自己補量詞；表示因果、轉折、條件的「因為、但、如果、所以」不算連接詞濫用。結尾號召、展望這類套話照刪，不受保護
 
 **13 類 AI 寫作痕跡**：開場白與連接詞、互聯網黑話、翻譯腔、書面語過重、公式化結構、結尾套話、語氣問題、中式 AI 句型、中國用語滲入、OpenCC 漏網、無源權威歸因、新世代 LLM 口癖（含臆測填空）、結構與修辭 tell（假深刻語／開場宣告／假範圍／diff-anchored／短句連發戲劇腔／金句公式／假坦率開場／多數人迷思開場／冒號揭曉／自問自答…）。
 
@@ -118,7 +119,7 @@ humanize 這段                  ← 自然語言
 文風參考我這篇：<舊文/檔案>    ← 個人風格校準：改成像你寫的
 ```
 
-詳細範例見 [`humanizer-tw/references/examples.md`](humanizer-tw/references/examples.md)（13 組前後對比，含三層對照）。新能力細節：[`voice-calibration-zh.md`](humanizer-tw/references/voice-calibration-zh.md)、[`detection-guidance-zh.md`](humanizer-tw/references/detection-guidance-zh.md)。
+詳細範例見 [`humanizer-tw/references/examples.md`](humanizer-tw/references/examples.md)（15 組前後對比，含三層對照）。新能力細節：[`voice-calibration-zh.md`](humanizer-tw/references/voice-calibration-zh.md)、[`detection-guidance-zh.md`](humanizer-tw/references/detection-guidance-zh.md)。
 
 ---
 
@@ -127,7 +128,7 @@ humanize 這段                  ← 自然語言
 處理**英文** AI 生成文字的姊妹技能。基底 [blader/humanizer](https://github.com/blader/humanizer)（Siqi Chen，MIT）v2.9.1，**自 v3.0.0 起獨立演進**：上游三個缺口（faux-insight setups／colon reveals／self-answered questions，§34–36）已補，並自 humanizer-tw 回流結尾金句「刪除不改寫」紀律與 annotate mode（列 pattern 證據、不斷言作者身分）。上游此後以定期 diff＋逐條 cherry-pick 方式吸收，不整包合併。
 
 - **37 條 pattern**：Wikipedia「Signs of AI writing」基底 33 條＋獨立擴充 4 條——inflated symbolism、promotional language、rule of three、em dash overuse、faux-insight setups、colon reveals、self-answered questions…
-- **英文 gold 評測**：本地新 pattern 依 repo 紀律（規則＋guard＋gold 同次落地）以英文語料實測——v3.0.0 首輪 Fable 5 smoke：recall 100%、誤殺 0；v3.1.0 補 §9 appositive、§13 clipping guard、§37 contraction 各一正例一陷阱，共 13 筆，Fable 5 跑 recall 100%、誤殺 0，v3.0.0 四類無退步
+- **英文 gold 評測**：本地新 pattern 依 repo 紀律（規則＋guard＋gold 同次落地）以英文語料實測——v3.0.0 首輪 Fable 5 smoke：recall 100%、誤殺 0；v3.1.0 補 §9 appositive、§13 clipping guard、§37 contraction 各一正例一陷阱，共 13 筆，Fable 5 跑 recall 100%、誤殺 0，v3.0.0 四類無退步；v3.2.0 補資訊保留規則（條件、範圍、數字、確定程度照留，拆句補 because／but／if／so）與 4 筆 gold，sonnet n2 改前改後皆 recall 100%、誤殺 3.8%
 - **Voice calibration**：提供英文寫作樣本即對齊你的句長、用詞、標點習慣
 - **Detection guidance**：what NOT to flag + 看 cluster 不看單點 + 該保留的人類書寫徵兆
 
@@ -169,7 +170,7 @@ humanize this (English)        ← 自然語言（英文輸入自動路由到這
 
 保守模式專門避免「把 README 結構化列舉改壞」的問題。連術語連綴例外都列出——副檔名列表「`.py .ts .js .go .rs`」即使字元計數長也不算違規（每個副檔名都是停頓點）。
 
-v1.2.0 起**完整模式也有煞車**：新增「防過度矯正」三條（作者刻意的長句／排比不算違規、不把全文改成同一種節奏、風格樣本優先於預設數字），以及「拆句 ≠ 連發造勢」cross-guard——與 humanizer-tw 的「短句連發戲劇腔」規則對齊，兩支串接不互打，也不會把上一步的個人風格校準蓋掉。
+v1.2.0 起**完整模式也有煞車**：新增「防過度矯正」三條（作者刻意的長句／排比不算違規、不把全文改成同一種節奏、風格樣本優先於預設數字），以及「拆句 ≠ 連發造勢」cross-guard——與 humanizer-tw 的「短句連發戲劇腔」規則對齊，兩支串接不互打，也不會把上一步的個人風格校準蓋掉。v1.3.0 再補資訊保留：拆句後因果、轉折、條件會斷就在新句開頭補「因為、但、如果、所以」，砍開頭只刪空話、不刪條件與確定程度，使用者指定長度上限時靠少講幾件事達成。
 
 **前後對比範例：**
 
@@ -317,6 +318,8 @@ README、API 文件、CLI 說明——只順氣口，不動結構。
 > 完整 10 類別 recall、測試方法、可重跑的三層評估 harness：[`docs/humanizer-tw-eval-2026-06.md`](docs/humanizer-tw-eval-2026-06.md)。
 >
 > **2026-07 Fable 5 重驗：** 上表為 Opus transform 條件。換用 Claude Fable 5、gold 擴充至 134 筆（新增「新世代 tell」類別：短句連發戲劇腔／金句公式／假坦率開場／臆測填空）單輪重跑：recall **95%**、誤殺率 **6%**、新類別 recall 100%——低誤殺招牌在新一代模型上成立。為什麼不學競品的「品質評分 rubric」，見 [`docs/design-no-scoring-rubric.md`](docs/design-no-scoring-rubric.md)。
+>
+> **2026-10 資訊保留改版：** humanizer-tw v1.4.0 新增「資訊保留」gold 類別（8 筆：條件、範圍、確定程度與因果連接詞），gold 共 149 筆。sonnet transform、sonnet judge、n2 對照改版前後：recall 90.2% → 90.0%、誤殺率 13.2% → 15.5%（兩輪範圍 11.5–14.8% 與 13.1–18.0% 重疊，判定為抽樣雜訊）、新類別 100%。這組是 sonnet 條件，數字不能跟上表的 Opus／Fable 直接比。過程見[評估報告補記](docs/humanizer-tw-eval-2026-06.md)。
 >
 > **觸發分流實測（2026-07）：** 六支 skill 同場的路由測試（25 題、sonnet、n3）：容忍集內 **100%**、設計正解 96%、coding 語境（`rewrite this function` 之類）**零誤觸**——「潤稿」歸 good-writing-tw、「去 AI 味」歸 humanizer-tw，姊妹 skill 不互搶。
 

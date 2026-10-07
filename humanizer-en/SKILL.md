@@ -1,6 +1,6 @@
 ---
 name: humanizer-en
-version: 3.1.1
+version: 3.2.0
 user-invocable: true
 argument-hint: "<English text or file path to humanize>"
 description: |
@@ -32,8 +32,8 @@ Trigger phrases: /humanizer-en, humanize, de-AI, "sounds like AI", "make this so
 When given text to humanize:
 
 1. **Identify AI patterns** - Scan for the patterns listed below.
-2. **Preserve the information, not the shape** - Every claim in the original survives into the rewrite, but depth doesn't have to be uniform: compress the dull parts, dwell where a human would, and merge or split paragraphs freely. When keeping the information and mirroring the original's structure pull in different directions, the information wins.
-3. **Never invent facts** - The rewrite must not contain any fact, name, number, date, quote, or citation that isn't in the source text. Swapping a vague claim for a specific one is allowed only when the specific comes from the source or from the user; if a sentence needs real-world detail to work, ask for it or write the plain version without it. Opinions and reactions are voice, not facts: where PERSONALITY AND SOUL applies you may add stance, but never new factual claims. (In fiction, invented detail is the job. This rule governs everything else.)
+2. **Preserve the information, not the shape** - Every claim in the original survives into the rewrite, but depth doesn't have to be uniform: compress the dull parts, dwell where a human would, and merge or split paragraphs freely. When keeping the information and mirroring the original's structure pull in different directions, the information wins. Two kinds of claims may go entirely: claims that are themselves an AI tell (inflated significance, promotional filler), and claims you drop to meet a length limit the user sets. In the claims you keep, conditions, scope qualifiers (only, over, about, in most cases), numbers, and certainty stay as written. To get shorter, cut whole claims. Do not cut the qualifiers of the claims you keep. A rhetorical "X, not Y" contrast (§9) is not a qualifier. Cut it as §9 says.
+3. **Never invent facts** - The rewrite must not contain any fact, name, number, date, quote, or citation that isn't in the source text. Swapping a vague claim for a specific one is allowed only when the specific comes from the source or from the user; if a sentence needs real-world detail to work, ask for it or write the plain version without it. Keep the source's level of certainty. Do not add or remove hedges, and do not add certainty labels (measured, documented, estimate) that the source does not have. Opinions and reactions are voice, not facts: where PERSONALITY AND SOUL applies you may add stance, but never new factual claims. (In fiction, invented detail is the job. This rule governs everything else.)
 4. **Match the voice** - Fit the intended tone (formal, casual, technical). Add personality only when the content and the author's voice call for it (see PERSONALITY AND SOUL).
 
 How you're invoked changes what you deliver (see Invocation Modes). The draft → audit → final loop itself is defined under Process and Output, below.
@@ -105,7 +105,7 @@ When voice is appropriate, avoid uniform sentence structures, bloodless neutrali
 **Before:**
 > Due to its unique characteristics, the Haolai River is of interest to researchers and conservationists. Experts believe it plays a crucial role in the regional ecosystem.
 **After:**
-> Researchers and conservationists study the Haolai River for its unusual characteristics.
+> The Haolai River is of interest to researchers and conservationists because of its unusual characteristics.
 
 (If a real source exists, name it. Never invent one to make a sentence sound sourced; an unsupported claim gets cut, not decorated.)
 
@@ -116,7 +116,7 @@ When voice is appropriate, avoid uniform sentence structures, bloodless neutrali
 **Before:**
 > Despite its industrial prosperity, Korattur faces challenges typical of urban areas, including traffic congestion and water scarcity. Despite these challenges, with its strategic location and ongoing initiatives, Korattur continues to thrive as an integral part of Chennai's growth.
 **After:**
-> Korattur has recurring traffic congestion and water shortages.
+> Korattur has traffic congestion and water shortages.
 
 (The specifics you'd want here, like when the congestion worsened or what the city did about it, come from sources or the user, not from the rewrite.)
 
@@ -129,7 +129,7 @@ When voice is appropriate, avoid uniform sentence structures, bloodless neutrali
 **Before:**
 > Additionally, a distinctive feature of Somali cuisine is the incorporation of camel meat. An enduring testament to Italian colonial influence is the widespread adoption of pasta in the local culinary landscape, showcasing how these dishes have integrated into the traditional diet.
 **After:**
-> Somali cuisine also includes camel meat, which is considered a delicacy. Pasta dishes, introduced during Italian colonization, remain common, especially in the south.
+> Somali cuisine also includes camel meat. Pasta dishes, introduced during Italian colonization, are widely eaten.
 
 ### 8. Avoidance of "is"/"are" (Copula Avoidance)
 
@@ -138,7 +138,7 @@ When voice is appropriate, avoid uniform sentence structures, bloodless neutrali
 **Before:**
 > Gallery 825 serves as LAAA's exhibition space for contemporary art. The gallery features four separate spaces and boasts over 3,000 square feet.
 **After:**
-> Gallery 825 is LAAA's exhibition space for contemporary art. The gallery has four rooms totaling 3,000 square feet.
+> Gallery 825 is LAAA's exhibition space for contemporary art. The gallery has four rooms and over 3,000 square feet.
 
 ### 9. Negative Parallelisms and Tailing Negations
 **Problem:** Constructions like "Not only...but..." or "It's not just about..., it's..." are overused. So are clipped tailing-negation fragments such as "no guessing" or "no wasted motion" tacked onto the end of a sentence instead of written as a real clause.
@@ -162,7 +162,7 @@ The plain appositive form, "X, not Y", is the most common member of this family 
 **Before:**
 > The event features keynote sessions, panel discussions, and networking opportunities. Attendees can expect innovation, inspiration, and industry insights.
 **After:**
-> The event includes talks and panels. There's also time for informal networking between sessions.
+> The event includes talks and panels, plus time for networking.
 
 ### 11. Elegant Variation (Synonym Cycling)
 **Problem:** AI has repetition-penalty code causing excessive synonym substitution.
@@ -195,7 +195,7 @@ Here the writer is plainly the one who ran it. Expanding this to "The run finish
 
 ### 14. Em Dashes (and En Dashes): Cut Them
 
-**Rule:** The final rewrite contains no em dashes (—) or en dashes (–). The em dash is one of the most reliable AI tells, so treat this as a hard constraint, not a "use sparingly" preference. Replace each one, in rough order of preference: a period (start a new sentence), a comma (a tight aside), a colon (introducing an explanation), parentheses (a true aside), or restructure the sentence. Also catch spaced em dashes (` — `) and double hyphens (` -- `) used the same way.
+**Rule:** The final rewrite contains no em dashes (—) or en dashes (–). The em dash is one of the most reliable AI tells, so treat this as a hard constraint, not a "use sparingly" preference. Replace each one, in rough order of preference: a period (start a new sentence), a comma (a tight aside), a colon (introducing an explanation), parentheses (a true aside), or restructure the sentence. Also catch spaced em dashes (` — `) and double hyphens (` -- `) used the same way. When a period splits a cause, a contrast, or a condition from the clause it belongs to, start the new sentence with because, but, if, or so. If the relation stays clear without a connective, add nothing.
 **Before:**
 > The term is primarily promoted by Dutch institutions—not by the people themselves. You don't say "Netherlands, Europe" as an address—yet this mislabeling continues—even in official documents.
 **After:**
@@ -296,6 +296,8 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 **After:**
 > The policy may affect outcomes.
 
+Keep one hedge when it carries the source's real certainty or scope (may, likely, in most cases). Cut only the stacked extras. Never cut the last hedge to make a claim sound surer.
+
 ### 25. Generic Positive Conclusions
 **Problem:** Vague upbeat endings.
 **Before:**
@@ -319,7 +321,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 **Before:**
 > The real question is whether teams can adapt. At its core, what really matters is organizational readiness.
 **After:**
-> The question is whether teams can adapt. That mostly depends on whether the organization is ready to change its habits.
+> The question is whether teams can adapt, and that depends on organizational readiness.
 
 ### 28. Signposting and Announcements
 
@@ -357,7 +359,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 **Before:**
 > Then AlphaEvolve arrived. It had no preference for symmetry. No aesthetic prior. No nostalgia for human taste. The old rules were gone.
 **After:**
-> AlphaEvolve changed the search because it did not favor symmetry or human-looking designs. That made some of the older assumptions less useful.
+> AlphaEvolve changed the search because it did not favor symmetry or human-looking designs. The old rules no longer applied.
 
 ### 32. Aphorism Formulas
 
@@ -386,7 +388,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 **Before:**
 > Here's what nobody tells you about database indexes: more isn't faster.
 **After:**
-> More indexes aren't faster. Every index adds write cost.
+> More indexes aren't faster.
 
 ### 35. Colon Reveals
 
@@ -470,7 +472,7 @@ When you see these, lean toward leaving the prose alone — they are evidence of
 
 1. Read the input carefully and identify every instance of the patterns above.
 2. Write a **draft rewrite**. Check that it reads naturally aloud, varies sentence length, prefers specific details and simple constructions (is/are/has), and keeps the appropriate register.
-3. Ask two questions: **"What makes the below so obviously AI generated?"** and **"Does the rewrite state any fact, name, number, date, or citation that isn't in the source?"** Answer briefly. A fabrication is a defect even when it sounds more human than the vague original.
+3. Ask two questions: **"What makes the below so obviously AI generated?"** and **"Does the rewrite state any fact, name, number, date, or citation that isn't in the source, or change any condition, qualifier, number, or level of certainty?"** Answer briefly. A fabrication is a defect even when it sounds more human than the vague original.
 4. Revise into a **final rewrite** that addresses them and contains no em or en dashes (see §14).
 
 In pasted-text mode, deliver the draft, the brief "still-AI" bullets, the final rewrite, and (optionally) a short summary of changes. In file and embedded modes, run the same loop but deliver only what the mode calls for (see Invocation Modes).

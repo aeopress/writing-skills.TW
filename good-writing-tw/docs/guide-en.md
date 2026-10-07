@@ -87,8 +87,8 @@ Over 30 characters in one sentence = probably two ideas crammed together. Split 
 Original: 「由於天氣不好加上交通阻塞的關係，所以他沒有辦法準時抵達會場參加會議。」
 (Because the weather was bad and traffic was jammed, he was unable to arrive at the venue on time to attend the meeting.)
 
-Split: 「天氣差，路又塞。他遲到了。」
-(Bad weather. Traffic jam. He was late.)
+Split: 「天氣差，路又塞。所以他沒能準時趕到會議。」
+(Bad weather, heavy traffic. So he did not reach the meeting on time.)
 
 Splitting isn't just for readability. The process reveals: what I meant to say was this simple.
 
