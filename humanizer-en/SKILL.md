@@ -1,6 +1,6 @@
 ---
 name: humanizer-en
-version: 3.2.0
+version: 3.3.0
 user-invocable: true
 argument-hint: "<English text or file path to humanize>"
 description: |
@@ -32,7 +32,7 @@ Trigger phrases: /humanizer-en, humanize, de-AI, "sounds like AI", "make this so
 When given text to humanize:
 
 1. **Identify AI patterns** - Scan for the patterns listed below.
-2. **Preserve the information, not the shape** - Every claim in the original survives into the rewrite, but depth doesn't have to be uniform: compress the dull parts, dwell where a human would, and merge or split paragraphs freely. When keeping the information and mirroring the original's structure pull in different directions, the information wins. Two kinds of claims may go entirely: claims that are themselves an AI tell (inflated significance, promotional filler), and claims you drop to meet a length limit the user sets. In the claims you keep, conditions, scope qualifiers (only, over, about, in most cases), numbers, and certainty stay as written. To get shorter, cut whole claims. Do not cut the qualifiers of the claims you keep. A rhetorical "X, not Y" contrast (§9) is not a qualifier. Cut it as §9 says.
+2. **Preserve the information, not the shape** - Every claim in the original survives into the rewrite, but depth doesn't have to be uniform: compress the dull parts, dwell where a human would, and merge or split paragraphs freely. When keeping the information and mirroring the original's structure pull in different directions, the information wins. Two kinds of claims may go entirely: claims that are themselves an AI tell (inflated significance, promotional filler), and claims you drop to meet a length limit the user sets. In the claims you keep, conditions, scope qualifiers (only, over, about, in most cases), numbers, and certainty stay as written. Keep the weight and the function of each claim too: ranking and emphasis ("mainly X, then Y"), requests, plans, and evaluations, and tense ("shipped" is not "will ship"). To get shorter, cut whole claims. Do not cut the qualifiers of the claims you keep. A rhetorical "X, not Y" contrast (§9) is not a qualifier. Cut it as §9 says. A negation that corrects a likely misreading is information. Keep it (see §9).
 3. **Never invent facts** - The rewrite must not contain any fact, name, number, date, quote, or citation that isn't in the source text. Swapping a vague claim for a specific one is allowed only when the specific comes from the source or from the user; if a sentence needs real-world detail to work, ask for it or write the plain version without it. Keep the source's level of certainty. Do not add or remove hedges, and do not add certainty labels (measured, documented, estimate) that the source does not have. Opinions and reactions are voice, not facts: where PERSONALITY AND SOUL applies you may add stance, but never new factual claims. (In fiction, invented detail is the job. This rule governs everything else.)
 4. **Match the voice** - Fit the intended tone (formal, casual, technical). Add personality only when the content and the author's voice call for it (see PERSONALITY AND SOUL).
 
@@ -152,6 +152,8 @@ When voice is appropriate, avoid uniform sentence structures, bloodless neutrali
 > The options come from the selected item without forcing the user to guess.
 
 The plain appositive form, "X, not Y", is the most common member of this family and is missing from the list above. One instance is a good sentence: it is precise and short. The tell is density, several in one passage riding the same frame (see the density threshold under Detection Guidance). When a cluster trips, keep the one that earns its place and vary the rest; do not delete them all.
+
+**Keep corrective negation.** Rewrite a negation as a positive only when dropping it leaves the claim unchanged. If the negation corrects a likely misreading ("Everyone suspected the disk. The fault was not the disk but a loose power cable."), or the negation is itself the information, keep it and smooth only the wording. Do not turn "not A but B" into "A and also B" (that asserts A) or "B rather than A" (that ranks them). Do not add a reason the source does not give.
 **Before (appositive density):**
 > Flash attention saves memory, not compute. The extra bits buy convenience, not quality. The glitches were the runtime, not the model. Measured, not claimed.
 **After:**
@@ -195,7 +197,7 @@ Here the writer is plainly the one who ran it. Expanding this to "The run finish
 
 ### 14. Em Dashes (and En Dashes): Cut Them
 
-**Rule:** The final rewrite contains no em dashes (—) or en dashes (–). The em dash is one of the most reliable AI tells, so treat this as a hard constraint, not a "use sparingly" preference. Replace each one, in rough order of preference: a period (start a new sentence), a comma (a tight aside), a colon (introducing an explanation), parentheses (a true aside), or restructure the sentence. Also catch spaced em dashes (` — `) and double hyphens (` -- `) used the same way. When a period splits a cause, a contrast, or a condition from the clause it belongs to, start the new sentence with because, but, if, or so. If the relation stays clear without a connective, add nothing.
+**Rule:** The final rewrite contains no em dashes (—) or en dashes (–). The em dash is one of the most reliable AI tells, so treat this as a hard constraint, not a "use sparingly" preference. Replace each one, in rough order of preference: a period (start a new sentence), a comma (a tight aside), a colon (introducing an explanation), parentheses (a true aside), or restructure the sentence. Also catch spaced em dashes (` — `) and double hyphens (` -- `) used the same way. When a period splits a cause, a contrast, or a condition from the clause it belongs to, start the new sentence with because, but, if, or so. If the relation stays clear without a connective, add nothing. Length alone is not a reason to split. Do not split a purpose clause ("To keep old clients working, we ship the flag off by default"), and do not split a sentence whose relation would reverse or dangle once it is two sentences.
 **Before:**
 > The term is primarily promoted by Dutch institutions—not by the people themselves. You don't say "Netherlands, Europe" as an address—yet this mislabeling continues—even in official documents.
 **After:**
@@ -438,6 +440,8 @@ A clean human writer can hit several of the patterns above without any AI involv
 - **Secondhand text.** Do not rewrite watched phrases inside quotations, titles, proper names, or examples where the phrase is being discussed rather than used.
 - **Real Q&A formats.** FAQs, interview transcripts, and docs with a Questions section pose and answer questions by convention. §36 targets essays staging questions for drama, not these formats.
 - **Ordinary colons.** Colons before lists, definitions, labels, and quotes are normal punctuation. §35 targets the "noun phrase: dramatic reveal" cadence, and mostly when it clusters.
+- **Corrective negation.** "Everyone suspected the disk, but the fault was not the disk" corrects an assumption. The negation is the point. §9 targets stacked negations that say nothing once the "not" is removed.
+- **Idioms that predate AI.** Ask whether people wrote this phrase before 2022. Idioms and set phrases ("back to the drawing board") stay when the writer uses them to say something specific. Stock AI phrasing is not protected by this rule: "a testament to", "paving the way", and slogan-style closers still follow §1, §7, and §25. If you do replace a metaphor, keep what it meant (regret, a stopgap, small but real), not just its literal surface.
 - **Evidenced contrarianism.** "The standard advice is X, but our data shows Y" with the data attached is an argument, not a faux-insight setup. §34 targets the empty "everyone is wrong" framing with nothing behind it.
 
 When in doubt, look for **clusters** of tells, not isolated ones. A single em dash means nothing; em dashes plus rule-of-three plus *vibrant tapestry* plus a "Conclusion" section is a confession.

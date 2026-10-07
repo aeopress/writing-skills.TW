@@ -30,7 +30,7 @@
 1. 本地新增 pattern **接續上游編號**（§34 起），並在 fork banner 的 local additions 清單登記；上游致謝保留（MIT）。
 2. **定期 diff 上游**（`git -C ../blader.humanizer pull` 後與基底比對）：好的 pattern 逐條 cherry-pick，不整包合併——合併前檢查與本地 §34+ 及 -tw 規則是否衝突或重複。
 3. **雙向回流**：-tw 的新規則預設評估是否英文化進 -en；-en 的新 pattern 評估是否中文化進 -tw。兩邊各自帶 guard 與 gold。
-4. -en 的規則變更同樣遵守「規則＋guard＋gold 同次落地」：英文 gold 在 `gold_en.jsonl`（`build_gold_en.py` 產生，`score.py --skill ../../humanizer-en --gold gold_en.jsonl` 執行）。
+4. -en 的規則變更同樣遵守「規則＋guard＋gold 同次落地」：英文 gold 在 `gold_en.jsonl`（`build_gold_en.py` 產生，`score.py --skill ../../humanizer-en --gold gold_en.jsonl --instr en` 執行；`--instr en` 不可省，否則改寫指令是中文，部分英文改寫會被翻成中文而污染指標）。
 
 ## 上游新 pattern 移植到 humanizer-tw 的紀律
 
