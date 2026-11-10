@@ -3,7 +3,7 @@ name: fable-econ
 description: |
   Amanda Askell's economics fable (March 2025): pick a niche economics principle that late grad students know, tell a strict 3-paragraph story that illustrates it without naming it, then reveal and explain it in one closing paragraph.
   Use when the user says /fable-econ, /經濟寓言, "economics fable", 「經濟學寓言」, or wants to learn an economics idea through a story. Any other field, or a looser structure: use fable-explore.
-version: "1.5.1"
+version: "1.5.2"
 user-invocable: true
 argument-hint: "[子領域，如 拍賣理論] [-3 連續三篇] [-i 互動猜題]"
 ---
@@ -155,7 +155,7 @@ Alchian-Allen theorem、Veblen good、Giffen good、winner's curse、Akerlof's l
 - ❌ **角色名重複**：每次都用「Maria」「Chen」這種預設名——換地點、換職業、換背景
 - ❌ **抽象到無畫面**：「一個經濟體中存在兩種商品……」——這不是故事，是練習題
 - ❌ **數字／距離／價格邏輯不一致**：寫完後**自己用算術驗一遍**。例如「陳伯在 km 5、新店在 km 2，住 km 4 的人會去新店」——錯，到陳伯 1 km、到新店 2 km。又如「兩家最後都在 km 3 與 km 4，相距 300 公尺」——錯，1 km。LLM 為了具體常隨手丟數字，但每個數字都會被讀者驗算
-- ❌ **故事前加 metadata header**：**輸出的第一個字元就是故事的第一個字**。不要加 `# 經濟學寓言：XXX`、`**概念：YYY**`、`題目：ZZZ`、`領域：行為經濟學`、作者署名、章節標籤——任何放在 `[第一段]` 之前的東西都會破壞揭曉懸念。直接從第一句故事文字開始
+- ❌ **故事前加 metadata header**：**輸出的第一個字元就是故事的第一個字**。不要加 `# 經濟學寓言：XXX`、`**概念：YYY**`、`題目：ZZZ`、`領域：行為經濟學`、作者署名、章節標籤——任何放在 `[第一段]` 之前的東西都會破壞揭曉懸念。直接從第一句故事文字開始。例外：`-3` 模式用來分隔各篇的標題或分隔線照常輸出，但同樣不得透露原理或子領域名稱
 - ❌ **領域子分類／格式名稱也算術語**：「拍賣理論」題目下，「英式拍賣」「荷蘭式拍賣」「維克瑞拍賣」「密封第一價格」也是學術名稱，故事段一樣不能出現；改用行為描述（如「一口一口往上加」「從高往低降，第一個喊停的得標」「各人在紙條上寫數字，封進信封」）。其他子領域同理：「囚徒困境」「納許均衡」「卡尼曼-特沃斯基」等都算
 - ❌ **揭曉段收金句**：結尾補一句「而這，正是市場真正的語言」「注意力才是唯一的貨幣」式可轉發警句——新一代模型的高頻 tell。揭曉段以「解釋＋故事對映」收尾，不以格言收尾；標竿範例最後一句是機制的現實應用，不是警句
 - ❌ **短句連發造勢**：「沒有人停下。沒有人回頭。一切都變了。」——反轉的力量來自事實對比（標竿範例用的是 3:1 vs 2:1），不是斷句堆疊出來的戲劇腔。§ 3 允許一句短句收束，連發即失敗

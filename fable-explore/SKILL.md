@@ -3,7 +3,7 @@ name: fable-explore
 description: |
   Learn any field through a fable: pick a concept from the user's domain at the level they ask for (國小到研究所，預設研究所), write a literary parable that reveals the concept only near the end, then explain it plainly. Batch, guess-first, quiz, cross-domain and story-style flags are in the body.
   Use when the user says /fable-explore, /寓言, 寓言探索, 用故事學, 用寓言教我, "tell me a fable about", asks for a concept explained as a story even without the word "fable", or says 再一個／another after a fable. Economics in strict 3-paragraph form: use fable-econ.
-version: "1.5.1"
+version: "1.5.2"
 user-invocable: true
 argument-hint: "<領域> [難度，如 國中程度／最難的] [-i 猜題／-g 選擇題／-x 跨域／-s 風格]"
 ---
@@ -173,7 +173,7 @@ Amanda 在訪談裡的原話：「I want you to take a concept from maybe grad s
 - ❌ **解釋段灌水**：把揭曉段寫成 5 段教學文——故事已經做了 80% 的工作，解釋段只是命名與延伸
 - ❌ **跨域模式只有結構巧合**：跨域要的是「深層結構同構」（熵 ↔ 熵），不是「表面詞彙相似」
 - ❌ **數字／距離／物理量邏輯不一致**：故事中的每個數字（距離、時間、價格、比例、速率）寫完後**自己用算術或物理常識驗一遍**。例如「光走 4.2 光年要 4.2 年」OK；「兩家店分別在 km 3、km 4，相距 300 公尺」——錯。讀者會驗算，矛盾會打斷沉浸
-- ❌ **故事前加 metadata header**：**輸出的第一個字元就是故事的第一個字**。不要加 `# 拓撲學寓言：XXX`、`**概念：YYY**`、`題目：ZZZ`、`領域：天文學`、作者署名、章節標籤——任何放在故事第一句之前的東西都會破壞揭曉懸念。讀者看到「概念：莫比烏斯帶」就已經知道答案了
+- ❌ **故事前加 metadata header**：**輸出的第一個字元就是故事的第一個字**。不要加 `# 拓撲學寓言：XXX`、`**概念：YYY**`、`題目：ZZZ`、`領域：天文學`、作者署名、章節標籤——任何放在故事第一句之前的東西都會破壞揭曉懸念。讀者看到「概念：莫比烏斯帶」就已經知道答案了。例外：批次模式（`-3`）的 `## 第一篇` 這類分隔標題，以及跨域模式（`-x`）用來分隔兩篇的標題或分隔線照常輸出，但同樣不得透露概念、領域子分類或答案
 - ❌ **領域子分類／定理名稱／命名實體也算術語**：故事段不僅不能出現概念正名，也不能出現該領域常見的形容詞、人名、定理名。例如拓撲學「莫比烏斯」「Brouwer」、量子「哥本哈根詮釋」「貝爾不等式」、賽局「納許均衡」「囚徒困境」、化學「氫鍵」、生物「ATP」、天文「視差」「黃道」——全部禁止在故事段出現。改用行為描述或外觀描述（如「半圈扭轉後再縫合」「站著看完一遍同樣的劇情」「中間斷掉」）
 - ❌ **解釋段收金句**：結尾補一句「而這，正是宇宙的語言」「熵才是時間唯一的方向」式可轉發警句——新一代模型的高頻 tell。解釋段以「機制＋故事對映＋（可選）延伸閱讀」收尾，不以格言收尾
 - ❌ **短句連發造勢**：故事高潮寫成「沒有人停下。沒有人回頭。一切都變了。」——反轉的力量來自情節與細節的對比（標竿範例用的是「腳紅得不自然」這個觀察），不是斷句堆疊出來的戲劇腔。允許一句短句收束，連發即失敗
