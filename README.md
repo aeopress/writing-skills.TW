@@ -107,8 +107,9 @@ flowchart TD
 - **標註模式**：只想知道「哪裡像 AI」時，輸出問題清單（問題族／觸發點／建議動作／是否建議改寫）不改稿
 - **看 cluster 不看單點**：偵測指南防誤殺——單一破折號或正式詞不算 AI，要徵兆叢集才動手；密度閾值（短段 2+／長段 3+）避免過度矯正
 - **資訊保留（v1.4.0）**：刪套話時，事實宣稱裡的條件、範圍、數字與確定程度（「只在…時」「超過三成」「可能」「實測」）不刪、不改強弱，也不自己補量詞；表示因果、轉折、條件的「因為、但、如果、所以」不算連接詞濫用。結尾號召、展望這類套話照刪，不受保護。v1.5.0 再補四條護欄（參考 [yomiyasu](https://github.com/nanaism/yomiyasu) 的保義原則，MIT）：更正誤解的否定（「其實不是 A，而是 B」）照留；排序輕重與句子功能（請求、計畫、已完成或預定）照留；作者拿來表達具體意思的慣用語照留，但套話、口號式四字詞與中國用語不在此列；目的句與拆開後關係會反轉的句子不拆
+- **假對比、同義輪換與設問護欄（v1.6.0）**：「看似…實則」「與其說…不如說」這類前半句只是陪襯的對比改成直說；同一個東西在同一段換了兩次以上說法時統一回原詞；句首的「先說結論，」與「一句話總結：」這類宣告刪掉。同時補護欄：孤立的一個設問、更正誤解的對比、取捨用的「與其…不如」、不同對象各用的近義詞、術語別名、報告欄位的「結論：」都照留。規則參考 [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) 對照研究的發現，文字與範例為本專案自寫。2026-11 以 83 題子集實測（公式化結構、新世代 tell、資訊保留三類全部，加上其他類別的所有陷阱例；sonnet transform 與 judge、n3），v1.5.2 → v1.6.0：recall 92.2% → 97.3%（202／219 → 213／219），誤殺率 9.3% → 6.8%（22／237 → 16／237）。兩版不是同一天跑的，誤殺率各輪的範圍有重疊，只能說沒有變差；全量 171 筆尚未重跑
 
-**13 類 AI 寫作痕跡**：開場白與連接詞、互聯網黑話、翻譯腔、書面語過重、公式化結構、結尾套話、語氣問題、中式 AI 句型、中國用語滲入、OpenCC 漏網、無源權威歸因、新世代 LLM 口癖（含臆測填空）、結構與修辭 tell（假深刻語／開場宣告／假範圍／diff-anchored／短句連發戲劇腔／金句公式／假坦率開場／多數人迷思開場／冒號揭曉／自問自答…）。
+**13 類 AI 寫作痕跡**：開場白與連接詞、互聯網黑話、翻譯腔、書面語過重、公式化結構（含假對比）、結尾套話、語氣問題、中式 AI 句型、中國用語滲入、OpenCC 漏網、無源權威歸因、新世代 LLM 口癖（含臆測填空）、結構與修辭 tell（假深刻語／開場宣告／假範圍／diff-anchored／短句連發戲劇腔／金句公式／假坦率開場／多數人迷思開場／冒號揭曉／自問自答／同義輪換…）。
 
 **觸發詞：**
 ```
@@ -327,7 +328,7 @@ README、API 文件、CLI 說明——只順氣口，不動結構。
 
 ## 來源致謝
 
-- **humanizer-tw** 原創於 [yelban/humanizer.tw](https://github.com/yelban/humanizer.tw)，參考 [blader/humanizer](https://github.com/blader/humanizer) 與 [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) 的設計；v1.3.0 的「多數人迷思開場／冒號揭曉／自問自答」與結尾金句紀律參考 [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)（MIT），中文化並補防誤殺 guard
+- **humanizer-tw** 原創於 [yelban/humanizer.tw](https://github.com/yelban/humanizer.tw)，參考 [blader/humanizer](https://github.com/blader/humanizer) 與 [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) 的設計；v1.3.0 的「多數人迷思開場／冒號揭曉／自問自答」與結尾金句紀律參考 [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)（MIT），中文化並補防誤殺 guard；v1.6.0 的假對比、同義輪換與設問護欄參考 [larashero3-dotcom/lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone)（© shiujan，CC BY-NC 4.0）公開的對照研究發現，只取研究結論，未使用其文字、範例與腳本
 - **humanizer-en** 基底 [blader/humanizer](https://github.com/blader/humanizer)（© 2025 Siqi Chen，MIT）v2.9.1，自 v3.0.0 起獨立演進（§34–36 參考 [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)，並回流 humanizer-tw 的紀律）。其 MIT 授權見 [`humanizer-en/LICENSE`](humanizer-en/LICENSE)
 - **good-writing-tw** 整合 [Paul Graham〈Good Writing〉](http://www.paulgraham.com/goodwriting.html)、余光中《怎樣改進英式中文》、王鼎鈞《文學種籽》
 - **fable-econ** 重現 [@AmandaAskell/1898862564718923837](https://x.com/AmandaAskell/status/1898862564718923837)（2025.3）
