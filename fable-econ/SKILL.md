@@ -3,7 +3,7 @@ name: fable-econ
 description: |
   Amanda Askell's economics fable (March 2025): pick a niche economics principle that late grad students know, tell a strict 3-paragraph story that illustrates it without naming it, then reveal and explain it in one closing paragraph.
   Use when the user says /fable-econ, /經濟寓言, "economics fable", 「經濟學寓言」, or wants to learn an economics idea through a story. Any other field, or a looser structure: use fable-explore.
-version: "1.5.2"
+version: "1.5.3"
 user-invocable: true
 argument-hint: "[子領域，如 拍賣理論] [-3 連續三篇] [-i 互動猜題]"
 ---
@@ -160,6 +160,7 @@ Alchian-Allen theorem、Veblen good、Giffen good、winner's curse、Akerlof's l
 - ❌ **揭曉段收金句**：結尾補一句「而這，正是市場真正的語言」「注意力才是唯一的貨幣」式可轉發警句——新一代模型的高頻 tell。揭曉段以「解釋＋故事對映」收尾，不以格言收尾；標竿範例最後一句是機制的現實應用，不是警句
 - ❌ **短句連發造勢**：「沒有人停下。沒有人回頭。一切都變了。」——反轉的力量來自事實對比（標竿範例用的是 3:1 vs 2:1），不是斷句堆疊出來的戲劇腔。§ 3 允許一句短句收束，連發即失敗
 - ❌ **假深刻結語**：「說到底，這是一個關於信任的故事」「真正的問題從來不是價格」——裝作戳破表象的框架句。刪掉，直接講機制
+- ❌ **故事段靠情態副詞偷懶**：「他迅速地簽約，非常滿意地離開」「眾人深深地感到震驚」——用副詞貼標籤取代具體行為。改成可觀察的動作、價格或交易細節；揭曉段與否定／時間／範圍／確定程度副詞照留
 
 ## 模式（擴充）
 

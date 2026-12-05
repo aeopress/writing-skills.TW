@@ -3,7 +3,7 @@ name: fable-explore
 description: |
   Learn any field through a fable: pick a concept from the user's domain at the level they ask for (國小到研究所，預設研究所), write a literary parable that reveals the concept only near the end, then explain it plainly. Batch, guess-first, quiz, cross-domain and story-style flags are in the body.
   Use when the user says /fable-explore, /寓言, 寓言探索, 用故事學, 用寓言教我, "tell me a fable about", asks for a concept explained as a story even without the word "fable", or says 再一個／another after a fable. Economics in strict 3-paragraph form: use fable-econ.
-version: "1.5.2"
+version: "1.5.3"
 user-invocable: true
 argument-hint: "<領域> [難度，如 國中程度／最難的] [-i 猜題／-g 選擇題／-x 跨域／-s 風格]"
 ---
@@ -105,7 +105,7 @@ Amanda 在訪談裡的原話：「I want you to take a concept from maybe grad s
 - **長度**：400–800 字。短到能一口氣讀完，長到能建立情感投入（國小級可放寬到 250 字起跳）
 - **間接性**：故事表面講的是具體的人、物、場景；概念藏在情節結構裡。**不要在故事中提到任何學術術語**
 - **揭曉節奏**：前 2/3 讀者可能完全不知道在講什麼學科概念；最後 1/3 線索逐漸浮現；讀完後回頭看會發現每個情節都有對應
-- **文學性**：有畫面、有感官細節、有角色弧線。散文格式，多句一段，段間空行
+- **文學性**：有畫面、有感官細節、有角色弧線。故事段少用「輕輕地、緩緩地、靜靜地、深深地、非常、極其」這類空泛程度詞與情態副詞，改用可看見的動作與感官呈現；解釋段與邏輯限定副詞（不、只、僅、已、可能）照留。散文格式，多句一段，段間空行
 - **不要說教**：故事就是故事，不要在敘事中插入「這就像 XX 理論一樣」
 
 ### 解釋段落
@@ -178,6 +178,7 @@ Amanda 在訪談裡的原話：「I want you to take a concept from maybe grad s
 - ❌ **解釋段收金句**：結尾補一句「而這，正是宇宙的語言」「熵才是時間唯一的方向」式可轉發警句——新一代模型的高頻 tell。解釋段以「機制＋故事對映＋（可選）延伸閱讀」收尾，不以格言收尾
 - ❌ **短句連發造勢**：故事高潮寫成「沒有人停下。沒有人回頭。一切都變了。」——反轉的力量來自情節與細節的對比（標竿範例用的是「腳紅得不自然」這個觀察），不是斷句堆疊出來的戲劇腔。允許一句短句收束，連發即失敗
 - ❌ **假深刻結語**：「說到底，這是一個關於選擇的故事」「真正的答案從來不在燈籠裡」——裝作戳破表象的框架句，放在故事尾或解釋段都算失敗。刪掉，直接講機制
+- ❌ **故事段靠情態副詞偷懶**：「他緩緩地轉身，輕輕地嘆了口氣，深深地感到不安」——直接用副詞告知情緒，畫面立刻變平。改成具體動作與感官細節（視線、手勢、聲音或物件變化）；解釋段與否定／時間／範圍／確定程度副詞照留
 
 ## 模式特別規則
 
